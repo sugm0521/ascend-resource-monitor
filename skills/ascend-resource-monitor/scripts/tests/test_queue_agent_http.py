@@ -22,7 +22,12 @@ class AgentHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.server=TestServer(self.app);await self.server.start_server()
         self.session=ClientSession(cookie_jar=CookieJar(unsafe=True))
     async def asyncTearDown(self):
-        await self.session.close();await self.server.close();self.temp.cleanup()
+        await self.session.close();await self.server.close()
+        for attempt in range(50):
+            try:self.temp.cleanup();break
+            except PermissionError:
+                if attempt==49:raise
+                await asyncio.sleep(.1)
     async def post(self,op,data):
         return await self.session.post(self.server.make_url('/a5-queue/api/'+op),json=data,
              headers={'Origin':str(self.server.make_url('')).rstrip('/'),'X-A5-Queue':'queue-v1'})

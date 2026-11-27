@@ -1,5 +1,11 @@
 # Ascend Resource Monitor
 
+## 本 fork：通用资源池与桌面客户端
+
+新增可独立部署的公钥登录与加入审批、白名单后端、服务器纳管/退管、服务唯一性、掉线恢复，以及内嵌预约网页的 Windows 多资源池客户端。普通用户连接只需服务地址、网页端口和自己的 SSH 密钥；管理员通过现有公钥身份管理人员与节点。
+
+入口：[源码与构建](resource-pool/README.md) · [管理员部署](docs/resource-pool/admin-deployment.md) · [用户使用](docs/resource-pool/user-guide.md) · [统一 skill](skills/resource-pool/SKILL.md)。发行包由本仓库源码构建，部署配置、人员、密钥及数据库由部署者初始化。下面保留上游监控 Skill 的说明和下载入口，属于原有部署路线。
+
 **把昇腾服务器的资源、NPU 卡上进程、工号线索和工作目录集中到一个实时面板。**
 
 [English](README.en.md) · [下载 Windows 部署向导](https://github.com/LookAround0301/ascend-resource-monitor/releases/latest/download/ascend-monitor-setup.zip) · [下载 Skill](https://github.com/LookAround0301/ascend-resource-monitor/releases/latest/download/ascend-resource-monitor-skill.zip)

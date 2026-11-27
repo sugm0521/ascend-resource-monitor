@@ -13,3 +13,16 @@ admin.env
 id_rsa*
 *.partial*
 *.zip
+resource-pool/frontend/desktop-build/
+resource-pool/frontend/desktop/deps/*.dll
+resource-pool/frontend/client/*.exe
+resource-pool/frontend/SHA256.json
+**/node_modules/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+**/credentials.json
+**/ready.json
+!resource-pool/frontend/client/client.json

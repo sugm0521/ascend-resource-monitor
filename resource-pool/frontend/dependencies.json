@@ -1,0 +1,12 @@
+{
+  "grafana": {
+    "version": "13.2.4",
+    "amd64": {"url":"https://dl.grafana.com/grafana/release/13.2.4/grafana_13.2.4_38252365904_linux_amd64.tar.gz","sha256":"c48765988fd88572607e4ea670251af8a8e64ab3e360d0f3cf67a6f3587b92ab"},
+    "arm64": {"url":"https://dl.grafana.com/grafana/release/13.2.4/grafana_13.2.4_38252365904_linux_arm64.tar.gz","sha256":"9517a0d21e2706b54521fbd720803698bba42859ca179e9905cc6b8fb05d67ab"}
+  },
+  "prometheus": {
+    "version": "3.15.1",
+    "amd64": {"url":"https://github.com/prometheus/prometheus/releases/download/v3.15.1/prometheus-3.15.1.linux-amd64.tar.gz","sha256":"6a726885328ad9efebbf36e876ce2fb6225468a71fd1e7ce3ba666d5f4d97a84"},
+    "arm64": {"url":"https://github.com/prometheus/prometheus/releases/download/v3.15.1/prometheus-3.15.1.linux-arm64.tar.gz","sha256":"ceb6d21493c37ca0b4513b147642797c68cf39a0f50a444d50e1e80c74f21b26"}
+  }
+}

@@ -45,7 +45,7 @@ class FeedTests(unittest.TestCase):
                  db.execute('SELECT count(*) FROM unified_tasks').fetchone()[0]+1,json.dumps(allowed)))
 
     def test_agent_creation_and_binding_are_private_and_expire(self):
-        req=dict(machine='A5-118',cards=1,night=False,not_before=0,requested_seconds=1800,avoid_slots=[])
+        req=dict(purpose='Fixture reservation',machine='A5-118',cards=1,night=False,not_before=0,requested_seconds=1800,avoid_slots=[])
         created=command(self.queue,self.store,dict(mode='agent_execute',employee='a00000001',request=req,
             operation=secrets.token_hex(16),expires=self.now+300))
         with self.store.db() as db:

@@ -28,7 +28,7 @@ class Logical16HTTPTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_dual32_reaches_both_nodes_and_claims_same_offer(self):
         response=await self.client.post('/a5-queue/api/enqueue',headers=self.headers,json={
-            'machine':'dual','cards':32,'cards_per_node':16,'requested_seconds':600,'notifications_ready':True})
+            'purpose':'Fixture reservation','machine':'dual','cards':32,'cards_per_node':16,'requested_seconds':600,'notifications_ready':True})
         self.assertEqual(response.status,200,await response.text())
         state=await (await self.client.get('/a5-queue/api/state',headers=self.headers)).json()
         self.assertEqual(state['cards_per_node'],16)
@@ -40,7 +40,7 @@ class Logical16HTTPTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(state['tasks'][0]['state'],'active')
 
     async def test_single16_and_old_cached_request_rejected(self):
-        data={'machine':'a','cards':16,'cards_per_node':16,'requested_seconds':600,'notifications_ready':True}
+        data={'purpose':'Fixture reservation','machine':'a','cards':16,'cards_per_node':16,'requested_seconds':600,'notifications_ready':True}
         response=await self.client.post('/a5-queue/api/enqueue',headers=self.headers,json=data)
         self.assertEqual(response.status,200,await response.text())
         state=await (await self.client.get('/a5-queue/api/state',headers=self.headers)).json()

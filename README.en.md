@@ -1,5 +1,9 @@
 # Ascend Resource Monitor
 
+## This fork: portable resource pools and desktop client
+
+The [resource-pool sources](resource-pool/README.md) add public-key login and enrollment approval, whitelist distribution, node enrollment/retirement, per-machine service ownership, recovery, and a Windows multi-pool desktop client with embedded reservation pages. See the [administrator guide](docs/resource-pool/admin-deployment.md), [user guide](docs/resource-pool/user-guide.md), and [unified skill](skills/resource-pool/SKILL.md). Build distribution packages from source and initialize your own deployment settings and identities. The upstream monitor documentation and download links are retained below as the original deployment route.
+
 Reusable monitoring skill for Linux Ascend NPU servers. The recommended default is a local one-click SSH-tunnel launcher, generated after the Windows deployment wizard verifies the environment. Direct browser access is optional.
 
 [中文](README.md) · [Windows wizard](https://github.com/LookAround0301/ascend-resource-monitor/releases/latest/download/ascend-monitor-setup.zip) · [Skill ZIP](https://github.com/LookAround0301/ascend-resource-monitor/releases/latest/download/ascend-resource-monitor-skill.zip)

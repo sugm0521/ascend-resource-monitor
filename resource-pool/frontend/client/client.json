@@ -1,0 +1,20 @@
+{
+  "id": "resource-pool",
+  "title": "资源池客户端",
+  "host": "",
+  "ssh_user": "root",
+  "ssh_port": 22,
+  "remote_port": 3100,
+  "local_port": 13181,
+  "dashboard_uid": "resource-pool",
+  "anonymous_viewer": true,
+  "key_remote_port": 18464,
+  "key_local_port": 15181,
+  "bridge_port": 14181,
+  "access_info": {
+    "contact": "本资源池部署负责人"
+  },
+  "connection_confirmed": false,
+  "deployment_configured": false,
+  "key_target_host": "127.0.0.1"
+}

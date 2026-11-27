@@ -23,7 +23,12 @@ class A3AgentHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.server=TestServer(self.app);await self.server.start_server()
         self.session=ClientSession(cookie_jar=CookieJar(unsafe=True))
     async def asyncTearDown(self):
-        await self.session.close();await self.server.close();self.temp.cleanup()
+        await self.session.close();await self.server.close()
+        for attempt in range(50):
+            try:self.temp.cleanup();break
+            except PermissionError:
+                if attempt==49:raise
+                await asyncio.sleep(.1)
     async def post(self,op,data):
         return await self.session.post(self.server.make_url('/a5-queue/api/'+op),json=data,
              headers={'Origin':str(self.server.make_url('')).rstrip('/'),'X-A5-Queue':'queue-v1'})
@@ -38,11 +43,11 @@ class A3AgentHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.assertIs((await response.json())['agent_reservations_enabled'],False)
         await self.post('login',{'employee':'a00000001','name':'User One'})
         response=await self.post('agent-enqueue',{'operation':secrets.token_hex(16),
-            'request':{'machine':'auto','cards':1,'requested_seconds':1800}})
+            'request':{'purpose':'Fixture reservation','machine':'auto','cards':1,'requested_seconds':1800}})
         self.assertEqual(response.status,404)
         self.assertIn('未启用',(await response.json())['message'])
     async def test_creation_retry_and_receipt_are_scoped_to_logged_in_user(self):
-        op=secrets.token_hex(16);body={'operation':op,'request':{'machine':'auto','cards':1,'requested_seconds':1800}}
+        op=secrets.token_hex(16);body={'operation':op,'request':{'purpose':'Fixture reservation','machine':'auto','cards':1,'requested_seconds':1800}}
         r=await self.post('agent-enqueue',body);self.assertEqual(r.status,401)
         r=await self.post('login',{'employee':'a00000001','name':'User One'});self.assertEqual(r.status,200)
         r=await self.post('agent-enqueue',body);self.assertEqual(r.status,200,await r.text());first=await r.json()
@@ -54,7 +59,7 @@ class A3AgentHTTPTests(unittest.IsolatedAsyncioTestCase):
         with self.store.db() as db:self.assertEqual(db.execute('SELECT count(*) FROM unified_tasks').fetchone()[0],1)
     async def test_unknown_fields_and_name_mismatch_rejected(self):
         self.assertEqual((await self.post('login',{'employee':'a00000001','name':'User One'})).status,200)
-        body={'operation':secrets.token_hex(16),'request':{'machine':'auto','cards':1,'requested_seconds':1800,'admin':True}}
+        body={'operation':secrets.token_hex(16),'request':{'purpose':'Fixture reservation','machine':'auto','cards':1,'requested_seconds':1800,'admin':True}}
         self.assertEqual((await self.post('agent-enqueue',body)).status,400)
         self.assertEqual((await self.post('login',{'employee':'a00000001','name':'Other'})).status,401)
 
@@ -63,7 +68,7 @@ class A3AgentHTTPTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await self.post('agent-bound',{'job':job,'operation':op})).status,401)
         await self.post('login',{'employee':'a00000001','name':'User One'})
         created=await (await self.post('agent-enqueue',{'operation':secrets.token_hex(16),
-            'request':{'machine':'auto','cards':1,'requested_seconds':1800}})).json()
+            'request':{'purpose':'Fixture reservation','machine':'auto','cards':1,'requested_seconds':1800}})).json()
         data={'job':created['job'],'operation':op}
         self.assertEqual((await self.post('agent-bound',data)).status,200)
         self.assertEqual((await self.post('agent-bound',data)).status,200)
@@ -74,7 +79,7 @@ class A3AgentHTTPTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_event_delivery_and_action_replay(self):
         self.assertEqual((await self.post('login',{'employee':'a00000001','name':'User One'})).status,200)
-        body={'operation':secrets.token_hex(16),'request':{'machine':'auto','cards':1,'requested_seconds':1800}}
+        body={'operation':secrets.token_hex(16),'request':{'purpose':'Fixture reservation','machine':'auto','cards':1,'requested_seconds':1800}}
         response=await self.post('agent-enqueue',body);created=await response.json()
         response=await self.post('agent-events',{'after':0,'job':created['job'],'wait_seconds':0})
         events=(await response.json())['events'];self.assertEqual(len(events),1);self.assertEqual(events[0]['state'],'ready')
@@ -90,7 +95,7 @@ class A3AgentHTTPTests(unittest.IsolatedAsyncioTestCase):
     async def test_stream_push_and_reconnect_replays_only_after_cursor(self):
         self.assertEqual((await self.post('login',{'employee':'a00000001','name':'User One'})).status,200)
         created=await (await self.post('agent-enqueue',{'operation':secrets.token_hex(16),
-            'request':{'machine':'auto','cards':1,'requested_seconds':1800}})).json()
+            'request':{'purpose':'Fixture reservation','machine':'auto','cards':1,'requested_seconds':1800}})).json()
         job=created['job']
         events=(await (await self.post('agent-events',{'job':job,'after':0})).json())['events']
         response=await self.post('agent-stream',{'job':job,'after':events[0]['seq']})
@@ -115,7 +120,7 @@ class A3AgentHTTPTests(unittest.IsolatedAsyncioTestCase):
     async def test_listener_delivers_and_recovers_cursor_after_restart(self):
         self.assertEqual((await self.post('login',{'employee':'a00000001','name':'User One'})).status,200)
         created=await (await self.post('agent-enqueue',{'operation':secrets.token_hex(16),
-            'request':{'machine':'auto','cards':1,'requested_seconds':1800}})).json()
+            'request':{'purpose':'Fixture reservation','machine':'auto','cards':1,'requested_seconds':1800}})).json()
         job=created['job'];root=Path(self.temp.name);received=root/'received.jsonl'
         adapter=root/'adapter.py'
         adapter.write_text('import json,sys\nfrom pathlib import Path\n'
@@ -173,7 +178,7 @@ class A3AgentHTTPTests(unittest.IsolatedAsyncioTestCase):
     async def test_background_listener_binds_owner_and_stops_on_end(self):
         self.assertEqual((await self.post('login',{'employee':'a00000001','name':'User One'})).status,200)
         created=await (await self.post('agent-enqueue',{'operation':secrets.token_hex(16),
-            'request':{'machine':'auto','cards':1,'requested_seconds':1800}})).json()
+            'request':{'purpose':'Fixture reservation','machine':'auto','cards':1,'requested_seconds':1800}})).json()
         job=created['job'];root=Path(self.temp.name);received=root/'bg-received.jsonl'
         adapter=root/'bg-adapter.py'
         adapter.write_text('import json,sys\nfrom pathlib import Path\ne=json.load(sys.stdin)\n'
@@ -218,7 +223,7 @@ class A3AgentHTTPTests(unittest.IsolatedAsyncioTestCase):
             return out.decode()
         await run('configure','--employee','u00000001','--name','Test User',
                   '--url',str(self.server.make_url('')).rstrip('/'))
-        output=await run('create','--cards','2','--minutes','30')
+        output=await run('create','--purpose','Fixture reservation','--cards','2','--minutes','30')
         first=json.loads(output.splitlines()[0]);operation=first['operation']
         retried=json.loads((await run('retry',operation)).splitlines()[0])
         self.assertEqual(retried['job'],first['job'])

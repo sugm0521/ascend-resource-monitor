@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>申请加入资源池</title><style>
+body{font:16px system-ui;background:#181b1f;color:#eee;margin:32px auto;padding:0 20px;max-width:720px}main{background:#22252b;padding:24px;border-radius:10px}h1{font-size:24px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;margin:16px 0 8px}input,textarea,button{box-sizing:border-box;font:inherit}input[type=text],textarea{width:100%;padding:10px;background:#15181c;color:#eee;border:1px solid #69717b;border-radius:4px}textarea{min-height:140px}button{padding:10px 16px;margin:16px 8px 0 0;cursor:pointer}small{display:block;color:#bbc2cb;margin:12px 0}#status{white-space:pre-wrap;line-height:1.7}button:disabled{cursor:wait}a{color:#8abaff}
+button{border:1px solid #7c96b8;border-radius:6px;background:#29394f;color:#f1f5ff}button:hover{background:#354c6a}button:focus-visible{outline:2px solid #a5caff;outline-offset:3px}button:disabled{opacity:.55;cursor:not-allowed}#submit{background:#295f9c;border-color:#8bb8ef}#status{border:1px solid #697b92;border-radius:6px;padding:14px;background:#19212d;overflow-wrap:anywhere}#status:empty{display:none}
+</style><main><h1>申请加入资源池</h1><p id="contact">正在读取申请联系人…</p>
+<form id="apply"><div class="fields"><div><label for="employee">工号</label><input id="employee" type="text" required pattern="[A-Za-z][0-9]{8}" maxlength="9"></div><div><label for="name">姓名</label><input id="name" type="text" required maxlength="60"></div></div>
+<label for="public-key">SSH 公钥</label><textarea id="public-key" required placeholder="粘贴 OpenSSH 单行公钥（.pub）；支持类型见下方服务器说明"></textarea><input id="key-file" type="file" accept=".pub">
+<small><span id="key-format">正在读取服务器支持的公钥格式…</span><br>不要提交私钥、PEM 或 PuTTY .ppk 私钥。此页面无需 SSH 登录。申请通过后，请使用客户端和对应私钥登录资源池。</small>
+<button id="submit" type="submit">提交申请</button></form>
+<p id="status" role="status"></p><button id="refresh" type="button" hidden>刷新申请状态</button><button id="new" type="button" hidden>修改申请</button><button id="back" type="button">返回上一页</button>
+</main><script src="/a5-join/app.js" defer></script></html>

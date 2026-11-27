@@ -1,0 +1,48 @@
+#a5-key-nav{position:fixed;right:20px;bottom:20px;z-index:10010;display:flex;gap:8px;padding:8px;background:#171b24;border:1px solid #404959;border-radius:9px;box-shadow:0 3px 15px #0008;color:#e9eef8;font:14px system-ui,sans-serif}
+:is(#a5-key-overlay,#a5-node-overlay){position:fixed;inset:0;z-index:10020;background:#0009;display:flex;align-items:center;justify-content:center;padding:24px;font:14px system-ui,sans-serif;color:#e9eef8}
+:is(#a5-key-overlay,#a5-node-overlay)[hidden],#a5-key-nav [hidden],:is(#a5-key-overlay,#a5-node-overlay) [hidden]{display:none!important}
+:is(#a5-key-overlay,#a5-node-overlay) .a5-key-dialog{width:min(1050px,95vw);max-height:90vh;overflow:auto;background:#161b24;border:1px solid #47546a;border-radius:12px;padding:24px;box-shadow:0 16px 60px #0008}
+:is(#a5-key-overlay,#a5-node-overlay) h2{font-size:22px;margin:0 0 16px}:is(#a5-key-overlay,#a5-node-overlay) h3{font-size:16px;margin:24px 0 12px}
+:is(#a5-key-overlay,#a5-node-overlay) p{line-height:1.7;margin:10px 0;color:#c5cfdd}:is(#a5-key-overlay,#a5-node-overlay) .a5-key-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}
+#a5-key-nav button,:is(#a5-key-overlay,#a5-node-overlay) button{border:1px solid #52617a;background:#263247;color:#edf3ff;border-radius:6px;padding:9px 14px;cursor:pointer;font:inherit}
+:is(#a5-key-overlay,#a5-node-overlay) button.primary{background:#3871c1;border-color:#5f97e4}:is(#a5-key-overlay,#a5-node-overlay) button:disabled{opacity:.45;cursor:wait}
+:is(#a5-key-overlay,#a5-node-overlay) input[type=text],:is(#a5-key-overlay,#a5-node-overlay) input[type=datetime-local],:is(#a5-key-overlay,#a5-node-overlay) textarea{display:block;box-sizing:border-box;width:100%;padding:10px;border:1px solid #4b576b;border-radius:5px;background:#0d121a;color:#eef4ff;font:inherit;margin:8px 0 14px}
+:is(#a5-key-overlay,#a5-node-overlay) textarea{height:95px;font:12px ui-monospace,monospace}:is(#a5-key-overlay,#a5-node-overlay) label{line-height:1.8}
+:is(#a5-key-overlay,#a5-node-overlay) .a5-key-nodes{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}:is(#a5-key-overlay,#a5-node-overlay) table{width:100%;border-collapse:collapse;font-size:12px}:is(#a5-key-overlay,#a5-node-overlay) td,:is(#a5-key-overlay,#a5-node-overlay) th{border-bottom:1px solid #364258;padding:10px 8px;text-align:left;overflow-wrap:anywhere}
+:is(#a5-key-overlay,#a5-node-overlay) .a5-key-scroll{overflow:auto}:is(#a5-key-overlay,#a5-node-overlay) .a5-key-error{color:#ffb4a8;white-space:pre-wrap}:is(#a5-key-overlay,#a5-node-overlay) .a5-key-detail{color:#aab9cd;font-size:12px;overflow-wrap:anywhere}
+
+:is(#a5-key-overlay,#a5-node-overlay) td:last-child,:is(#a5-key-overlay,#a5-node-overlay) th:last-child{min-width:76px}:is(#a5-key-overlay,#a5-node-overlay) td button{white-space:nowrap}
+:is(#a5-key-overlay,#a5-node-overlay) .a5-key-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+:is(#a5-key-overlay,#a5-node-overlay) .a5-key-scroll{max-height:38vh}
+#a5-node-management{margin:20px 0;padding:16px;border:1px solid #52617a;border-radius:8px}
+#a5-node-management summary{cursor:pointer;font-weight:600;padding:8px 0}
+#a5-node-management pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#0d121a;border-radius:6px}
+#a5-node-management td{white-space:pre-line;vertical-align:top}
+#a5-node-management input[type=password],#a5-node-management input[type=number],#a5-node-management select{display:block;box-sizing:border-box;width:100%;padding:10px;border:1px solid #4b576b;border-radius:5px;background:#0d121a;color:#eef4ff;margin:8px 0 14px}
+#a5-node-management a{color:#a9ccff}
+#a5-key-pagination{justify-content:flex-end}
+#a5-key-apply-link a{display:inline-block;border:1px solid #78a7e8;border-radius:6px;padding:10px 16px;background:#284b7c;color:#fff;text-decoration:none}
+#a5-key-apply-link a:hover{background:#35609a}#a5-key-apply-link a:focus-visible{outline:2px solid #b9d7ff;outline-offset:3px}
+#a5-key-request-count:not(:empty){padding:10px 12px;border:1px solid #52617a;border-radius:6px;background:#202b3c}
+
+#a5-node-overlay .a5-node-heading{justify-content:space-between}#a5-node-overlay .a5-node-heading h2{margin:0}
+#a5-node-overlay #a5-node-management{margin:0;padding:0;border:0}
+#a5-node-management [data-node="recovery"]{margin:16px 0;padding:14px;border:1px solid #52617a;border-radius:8px}
+#a5-node-management .a5-node-recovery-success{color:#93e3aa;font-weight:600}
+#a5-node-management .a5-node-recovery-warning{color:#ffd491;font-weight:600}
+#a5-node-management .a5-node-recovery-running{color:#a9ccff;font-weight:600}
+#a5-node-management [data-node="probe-result"]:not(:empty){display:block;margin-top:10px;padding:10px 12px;border:1px solid #52617a;border-radius:6px;background:#202b3c;overflow-wrap:anywhere}
+#a5-node-management [data-node="refresh-status"]{margin-left:12px;font-size:12px;color:#aab9cd}
+
+#a5-node-management .a5-node-operation{margin:16px 0;padding:16px;border:1px solid #52617a;border-radius:8px;background:#171f2b}
+#a5-node-management .a5-node-operation h4{margin:0 0 12px;font-size:16px}
+#a5-node-management .a5-node-operation-steps{margin:0 0 14px;padding-left:24px;line-height:1.9}
+#a5-node-management .a5-node-operation-result{padding:14px 16px;border:1px solid #5b82b4;border-radius:7px;background:#20334d}
+#a5-node-management .a5-node-operation-result strong{display:block;font-size:19px;line-height:1.5}
+#a5-node-management .a5-node-operation-result p{margin:6px 0 0}
+#a5-node-management .a5-node-operation-success{border-color:#59bd8d;background:#163e30;color:#bff4d8}
+#a5-node-management .a5-node-operation-success p{color:#c9ecd9}
+#a5-node-management .a5-node-operation-error{border-color:#e58c83;background:#482721;color:#ffd0c9}
+#a5-node-management .a5-node-operation-warning{border-color:#d8b56c;background:#443820;color:#ffe5ad}
+#a5-node-management .a5-node-operation-note{padding:10px 12px;border-left:3px solid #d8b56c}
+#a5-node-management [data-node="prepare-result"]:not(:empty){padding:10px 12px;border:1px solid #7389a9;border-radius:6px;background:#202b3c;overflow-wrap:anywhere}

@@ -29,7 +29,7 @@ class Logical16Tests(unittest.TestCase):
         self.nodes = {'a': list(range(16)), 'b': list(range(16))}
 
     def add(self, queue, **data):
-        return queue.enqueue(self.user, {'machine':'auto', 'cards':1, 'cards_per_node':16,
+        return queue.enqueue(self.user, {'purpose':'Fixture reservation','machine':'auto', 'cards':1, 'cards_per_node':16,
             'requested_seconds':600, 'notifications_ready':True, **data})
 
     def test_single16_and_dual32_and_capacity_response(self):

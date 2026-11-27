@@ -1,4 +1,4 @@
-"""Validate this repository with only standard-library Python dependencies."""
+"""Validate monitor and pool sources with the declared development dependencies."""
 import json
 import importlib.util
 import os
@@ -32,6 +32,7 @@ def main():
             # Paths are parameters rather than interpolated PowerShell source.
             subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'tools/check-powershell.ps1'),'-Directory',str(wizard.parent)],check=True)
             subprocess.run(['powershell.exe','-NoProfile','-ExecutionPolicy','Bypass','-File',str(ROOT/'tools/test-credentials.ps1'),'-WindowsAssets',str(wizard.parent)],check=True)
+    subprocess.run([sys.executable, str(ROOT/'tools/check_resource_pool.py')], check=True, cwd=ROOT)
     print('Repository checks passed')
 
 if __name__ == '__main__':

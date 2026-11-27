@@ -1,0 +1,9 @@
+{
+  "ssh-ed25519": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB6zTH01vyp7KPmOZb0jN/gK1/Yxl7yde1G9KKgywsuc",
+  "ssh-rsa": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDeuhl5KqVkEnw+H/C9pGJf6VisAFnTXR5VO5Maruow+alOXuEgZZ7sOeXGrmN9FvjYaQ54ybplL9ocRFsCZ3+mU3/TrLWKeWvsThnhutwqIbRt6rkqkohJrnLiJ++3o2lfY6yGRv0T/ecTSfXy+10A1Yp+vTBjUZb25d3DYNCSpiMwHdBmlDgkFRTaLO9GRNO9Gid9kRzI45OFgQSAq8uiuo7wFc/fkCGnt/ebAN5v6ttYkzync2emHduR7uWkrcb7+jtBzhV0NSDT03DZo6ZFMiTwjg+e21B4UDs/KqP5N2DmfXqIS5INUNhNiMcZY2m4EOVMc+mdk7P5X5Jzyn2J",
+  "ecdsa-sha2-nistp256": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBAJ+Q/5418pTcl/hD4IrluDb78o7512ygPf9psrB0SvJWvPNL6Hz//ta8/Ufc+rQCm8Qqg5j/1DYShB/5RV25Is=",
+  "ecdsa-sha2-nistp384": "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBA/WcNqI4LPuna297ytv9fp85E0XO6WZKhbBX658+lnYv7pR8wBQl3c6Exu4Lj0MlrWdeAEdi5IJh3t77LrQ7mheWgMroifM1q+t8z3ki9aSc0FKp1gZmV0pJrw1qiJHyg==",
+  "ecdsa-sha2-nistp521": "ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBAGrvA0E7HDw7hgnjrmay3t22Xt9wE1SW3c5TLi2b4gzPx2+FxeAVEV0xtZ5YrSkc9zhGoN/rMMtz696ntN5TjBBagGK12DDRiwOtK2mMlFQdYZRXlSXuwBPpYV+k7BpE5q7mdUeIMzyCb1RiC6NAfH1OQ4ZyKeRw9VyjfeNdiYtvPAXdw==",
+  "sk-ssh-ed25519@openssh.com": "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIB6zTH01vyp7KPmOZb0jN/gK1/Yxl7yde1G9KKgywsucAAAAEHNzaDpmb3JtYXQtcHJvYmU=",
+  "sk-ecdsa-sha2-nistp256@openssh.com": "sk-ecdsa-sha2-nistp256@openssh.com AAAAInNrLWVjZHNhLXNoYTItbmlzdHAyNTZAb3BlbnNzaC5jb20AAAAIbmlzdHAyNTYAAABBBAJ+Q/5418pTcl/hD4IrluDb78o7512ygPf9psrB0SvJWvPNL6Hz//ta8/Ufc+rQCm8Qqg5j/1DYShB/5RV25IsAAAAQc3NoOmZvcm1hdC1wcm9iZQ=="
+}

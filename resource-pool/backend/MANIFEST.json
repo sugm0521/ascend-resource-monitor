@@ -1,0 +1,239 @@
+{
+  "product": "ssh-gate-backend-0.3.0",
+  "protocol_version": 1,
+  "files": {
+    "AUTO_SOURCES.md": {
+      "bytes": 6351,
+      "sha256": "92fc369fe08cc158a8839e431bb9d89cba454a475856e0b5b446cabdf279a700"
+    },
+    "COMPAT_PROVENANCE.json": {
+      "bytes": 653,
+      "sha256": "aaf9cb656b1145fecc2a2dddf8d755fa5968ac4313ee0a3443bc6d86e484fba3"
+    },
+    "FRONTEND.md": {
+      "bytes": 4133,
+      "sha256": "8d733cb2fc4e0c0a8be16bfe089a2b301a13be9c62c20b9772101947ca8d042e"
+    },
+    "gate/__init__.py": {
+      "bytes": 94,
+      "sha256": "71270130a574cf8a62b7bd257dc9dd6db0b9e34458a1879c6c99cedf6941cf22"
+    },
+    "gate/approval.py": {
+      "bytes": 7798,
+      "sha256": "be33dbb2054732750cd66456694061c7757cc23030f4bc619751e70d3c266f35"
+    },
+    "gate/auth_logs.py": {
+      "bytes": 5242,
+      "sha256": "039f5b57507efc00d21f9171044a292dee79c757a7a395241d456e78ee1a5f70"
+    },
+    "gate/bootstrap.py": {
+      "bytes": 6153,
+      "sha256": "7d2d6ec46678c06628470f284ba67f474779bf1ec6f94068798977d478025466"
+    },
+    "gate/cache_guard.py": {
+      "bytes": 3249,
+      "sha256": "9102126cedb765851d37397c131c87a0c9a49feeca45d44022f78d9d53ec8091"
+    },
+    "gate/cli.py": {
+      "bytes": 31453,
+      "sha256": "022b542497afe88f2c69dd914105dcb556dacf41a3eeeb0b9124b9cc3f658f96"
+    },
+    "gate/commands.py": {
+      "bytes": 7233,
+      "sha256": "9ea7e2c72a8515011b71420a3ba8054606f910573bd120621d1ba951ab754d97"
+    },
+    "gate/core.py": {
+      "bytes": 18810,
+      "sha256": "21647bdc7fc62f28fd88e6d7d0c598c5ef2fdb39ce130e47733e5bf28b44216f"
+    },
+    "gate/executor.py": {
+      "bytes": 1902,
+      "sha256": "8aeccf14f60b37600799c71dc1a804d5673736a86647f939505124befcb27a65"
+    },
+    "gate/executor_support.py": {
+      "bytes": 5566,
+      "sha256": "e8b51dee9e1205f5a426002dc0e5b0a8fb61bb4d41df10be86d46d0a1765cf25"
+    },
+    "gate/frontend_sync.py": {
+      "bytes": 4236,
+      "sha256": "cfa48115700f552d713f32e8b490fec83e1695ec518aba86588f203e8809ba3d"
+    },
+    "gate/key_sync.py": {
+      "bytes": 17164,
+      "sha256": "273f3a89c39e3ada5e3a59beadb9ab8d8c29b796bcde92870836ef6a0ea648f7"
+    },
+    "gate/lease.py": {
+      "bytes": 829,
+      "sha256": "818ea9a4c50f5737bfe71b67c7c0e2ff69e6dbce10279b2c92b1b03dcf09ae85"
+    },
+    "gate/legacy_console.py": {
+      "bytes": 34975,
+      "sha256": "95ffa936a0e99a086d965cedfb49d02015f08d03e7d6151707346f7699d65d55"
+    },
+    "gate/legacy_policy.py": {
+      "bytes": 10257,
+      "sha256": "4c2cdf673d0e566dd466ecdf880d02ab0231120abd1286b4ff8ac9fec91e2b5b"
+    },
+    "gate/linked_sources.py": {
+      "bytes": 5096,
+      "sha256": "b0f401ad92e23f7a6c2da6fcf5b48e04fd2fcc11fd04a0ed7aa065575a244460"
+    },
+    "gate/machine_ownership.py": {
+      "bytes": 14771,
+      "sha256": "4577ed2b38bb42e76765daec5a03837a46bb7733f3904f5f298af32657c32ee1"
+    },
+    "gate/node_lifecycle.py": {
+      "bytes": 52342,
+      "sha256": "efe9b587baa7dc0c77dedf49ea34fa888304bdd209dc029521b03af4aa9b1346"
+    },
+    "gate/node_mesh.py": {
+      "bytes": 1766,
+      "sha256": "beb32495bbd49d7a4de759d1cc627f68869d174dedcd8aefb7b3fa2781cec855"
+    },
+    "gate/node_remote.py": {
+      "bytes": 19755,
+      "sha256": "69b34b5d3328f8726fb1dac7a5455e855c67e723ab80cdcadf8031dadd54c7bc"
+    },
+    "gate/node_transport.py": {
+      "bytes": 8188,
+      "sha256": "4cbd987ec53509e899795a4d6966a0a4ff46b29e70bfb7a1ff947268b4b6f275"
+    },
+    "gate/pam_executor.py": {
+      "bytes": 21017,
+      "sha256": "03c8530983b54054eb75a870d048636d9d5f15282a61281984b445f7bba771b4"
+    },
+    "gate/pam_gate.py": {
+      "bytes": 4626,
+      "sha256": "2a17b31ec5d64c5ae3b20d1c3c05b2a258d98c6406ce154c141ce0e9133ac9c0"
+    },
+    "gate/pam_support.py": {
+      "bytes": 3044,
+      "sha256": "b4964789361a75a96e8cc1e6a4f08046f7678bac9db171080bfd2dca186fa8a2"
+    },
+    "gate/runtime.py": {
+      "bytes": 46131,
+      "sha256": "0a76f8e907d7488d4ad4ce9a4ad489cca1d1897215822a70bf509a4fcbad5599"
+    },
+    "gate/sessions.py": {
+      "bytes": 8480,
+      "sha256": "70e7b0d35f6b4ad01478756acba3de3311c8fcd87c6861df78d68dbaf9c39db3"
+    },
+    "gate/sessions_proc.py": {
+      "bytes": 7662,
+      "sha256": "288af27249bc5bafd983130b97a3842c4bde0debe81c70972b3661eeb97bb0ea"
+    },
+    "gate/state_guard.py": {
+      "bytes": 3911,
+      "sha256": "a4ffebe040581ffe756ce0cf40b24cbbc664b70628e55dd3b862d282b8563fd0"
+    },
+    "gate/supervisor.py": {
+      "bytes": 5272,
+      "sha256": "53e465f8d845d18e12e5bae3ff062c67abe21977609bdbcfc5a325801100ccf4"
+    },
+    "gatectl.py": {
+      "bytes": 87,
+      "sha256": "22a8bb7b58d4daa60d77fb972b9ec11b8f86b4477efe5889f42fa208d0a10519"
+    },
+    "install.py": {
+      "bytes": 124,
+      "sha256": "4a6211991c2cfde6534f85384662c622788b9f68b4586a9314953f2ba88b2c90"
+    },
+    "JOIN_STATUS.md": {
+      "bytes": 3113,
+      "sha256": "b5ab3eb0452fcfbcfbe7d63615fdec8691306c39c6773198d160874bfca27958"
+    },
+    "KEY_SYNC.md": {
+      "bytes": 5974,
+      "sha256": "a179346873ddaea32c082479b08d6776d4048e4976b424411b34e3bf99e2ebf8"
+    },
+    "platform_client.py": {
+      "bytes": 3706,
+      "sha256": "7892837a0a87be7b1c6b762b8119572bb15e6f6cba61ed13d2ebb6d90d7f482f"
+    },
+    "PROTOCOL.md": {
+      "bytes": 5300,
+      "sha256": "6536a80780513e2cbcf6e5ba91df0c5addd65b61fd542ce822a2437a7203317a"
+    },
+    "PROVENANCE.json": {
+      "bytes": 1025,
+      "sha256": "27a0a71ec5c26b0ee9cfc71d9d1cdafc1b0a888775b7f961bbbf1f8d52283607"
+    },
+    "README.md": {
+      "bytes": 13921,
+      "sha256": "8528ebe0ac6a1af71f8798e64b35a848b8f9e23fe8e8e7b61a08538640f16b60"
+    },
+    "SESSIONS.md": {
+      "bytes": 5285,
+      "sha256": "340252f83e2b75953478ce0f721b259221db553ac218f8d9f774fd4198814333"
+    },
+    "tests/ownership_fixtures.py": {
+      "bytes": 846,
+      "sha256": "ecd9d76506ce11747ef559f392de2fb1183482bbce860046923dd0cbef9fba26"
+    },
+    "tests/test_backend.py": {
+      "bytes": 21771,
+      "sha256": "c31641f0cfa80b968b080cd139b70c8da82b59634af09009e364ad6580448407"
+    },
+    "tests/test_execution_v2.py": {
+      "bytes": 14167,
+      "sha256": "892ed75db9aa26ee77e62b8bdb89bdc0c7cf7ab7837e48e50f834cceb0519d66"
+    },
+    "tests/test_linked_sources.py": {
+      "bytes": 8373,
+      "sha256": "116fc19e9ce734fff7186a7e6f4fba22d99ff72caa09f0ef6bbb85c03266533b"
+    },
+    "tests/test_machine_ownership.py": {
+      "bytes": 11995,
+      "sha256": "596f9eb5691098c9e87b0b621ea1b8ff8b02572bbab008f3fa0758ccbd12861f"
+    },
+    "tests/test_mode_cleanup.py": {
+      "bytes": 2554,
+      "sha256": "084105392256a999b5f9c545501f2ac66d41066b4b94271461232d73da84bff6"
+    },
+    "tests/test_node_lifecycle.py": {
+      "bytes": 48613,
+      "sha256": "a854be779f5abe11181891d2b0053bf75ab45e300cb81118a2ca7d26d902036f"
+    },
+    "tests/test_node_mesh.py": {
+      "bytes": 2409,
+      "sha256": "e376da4c219e68d0a636c0ce57f08f4f4480ca1ef9acce69a7e2e4f2d6c7a2f6"
+    },
+    "tests/test_observe_key_sync.py": {
+      "bytes": 12335,
+      "sha256": "2eed7eb20ffd3a12135608e51394e7e3c86f69275266922961cac9bb1e352d6b"
+    },
+    "tests/test_pool_recovery.py": {
+      "bytes": 11477,
+      "sha256": "274656549158692f125848bd1b6ba99010e6a3d64dd06abbd8124c4539706774"
+    },
+    "tests/test_protection.py": {
+      "bytes": 11923,
+      "sha256": "7f18c009a48f358dba135228822dccc5aa81df03c81a254f8cd9d1ed7f7cc8f8"
+    },
+    "tests/test_recovery_lifecycle.py": {
+      "bytes": 4210,
+      "sha256": "285154baf22702ec532612563ad96e41728815960f3de282ea8a66a6d14cb947"
+    },
+    "tests/test_sessions.py": {
+      "bytes": 9737,
+      "sha256": "10db0f01d3f71f955d5b6876be18d55127886ee59f492d9d05e6a916c463bb3f"
+    },
+    "tests/test_worker_credential_ownership.py": {
+      "bytes": 5341,
+      "sha256": "a2452bd7c14175772845b2f1c12b4f29694652040492668ff70b7216946dfca0"
+    },
+    "VALIDATION.md": {
+      "bytes": 2992,
+      "sha256": "a6e64fa70db6bf3bb1832cbf725840bbed1c2589469d788d51cd179bda755a7f"
+    },
+    "verify_package.py": {
+      "bytes": 851,
+      "sha256": "a9a8c1ac1a1c4852024e8c880448a886413822e32dfd16109654ffd6da15bfbe"
+    },
+    "使用说明.md": {
+      "bytes": 14686,
+      "sha256": "6fe7e172a7064b1776aa6d592c73f07b234d7dcac37a1d903149b50c13a72908"
+    }
+  },
+  "compat_patch": "resource-pool-cluster-source-ip-v1"
+}

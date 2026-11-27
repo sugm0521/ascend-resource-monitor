@@ -1,0 +1,27 @@
+{
+  "product": "ssh-gate-backend-0.3.0",
+  "compatibility": {
+    "derived_from": "0.1.0",
+    "files": [
+      {
+        "file": "gate/legacy_policy.py",
+        "baseline_sha256": "27214dbd6d3e6c6359c43b2379383dd83de8303e57c2b4eba610d6126be1bf7c",
+        "derived_sha256": "5e9c5a134281ebbafd9e95a04fdeb3cbdf4ad2fac95e2317681f9448240da351",
+        "change": "normalization helpers only"
+      },
+      {
+        "file": "gate/legacy_console.py",
+        "baseline_sha256": "b2c2c742c4ffd3f2a816b60f475bf10635f049602a1956f8fc78537468c0f6d2",
+        "derived_sha256": "95ffa936a0e99a086d965cedfb49d02015f08d03e7d6151707346f7699d65d55",
+        "change": "removed organization contact defaults; preserved wire compatibility"
+      }
+    ]
+  },
+  "external_runtime_dependencies": [
+    "Python 3.9+ stdlib",
+    "OpenSSH ssh-keygen -Y for signature login",
+    "Linux root, OpenSSH, PAM with pam_exec and systemd for opted-in enforcement"
+  ],
+  "online_credentials_included": false,
+  "online_deployment_modified": false
+}

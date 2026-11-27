@@ -1,0 +1,37 @@
+{
+  "instance": "my-pool",
+  "prefix": "/opt/my-resource-pool",
+  "title": "我的资源池",
+  "management_host": "SET_MANAGEMENT_HOST",
+  "manager_listen": "0.0.0.0",
+  "ssh_user": "root",
+  "ssh_port": 22,
+  "contact": "填写本资源池权限申请联系人",
+  "timezone": "Asia/Shanghai",
+  "cards_per_node": 8,
+  "local_node_id": "node-a",
+  "nodes": [
+    {
+      "id": "node-a",
+      "name": "Compute-A"
+    },
+    {
+      "id": "node-b",
+      "name": "Compute-B"
+    }
+  ],
+  "ports": {
+    "web": 3100,
+    "grafana": 3101,
+    "prometheus": 9191,
+    "manager": 18463,
+    "gateway": 18464
+  },
+  "admins": [
+    {
+      "id": "s00000001",
+      "name": "填写管理员姓名",
+      "public_key_file": "admin.pub"
+    }
+  ]
+}
